@@ -11,7 +11,7 @@ const COLORS: Record<string, string> = {
   idea: "#9db4ff", study: "#e8b86a", work: "#7fd4b0",
   personal: "#f09bb8", research: "#b79cf0", other: "#9a9fb3",
 };
-const colorOf = (c: string) => COLORS[c] ?? COLORS.other;
+const colorOf = (c: string) => `var(--c-${COLORS[c] ? c : "other"})`;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const short = (s: string, n = 24) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
@@ -171,7 +171,7 @@ export default function Graph({ onOpen, refreshKey }: { onOpen: (id: string) => 
           const on = hover ? l.source === hover || l.target === hover : true;
           return (
             <line key={`${l.source}-${l.target}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y}
-              stroke={ent ? "#e8b86a" : "#6f7aa8"}
+              style={{ stroke: ent ? "var(--cite)" : "var(--link)" }}
               strokeWidth={ent ? 2 : clamp(1 + (l.similarity - minSim) * 8, 1, 3)}
               strokeDasharray={ent ? undefined : "4 3"}
               opacity={on ? (hover ? 0.95 : 0.55) : 0.07} />
@@ -188,8 +188,8 @@ export default function Graph({ onOpen, refreshKey }: { onOpen: (id: string) => 
               onPointerDown={(e) => down(e, n.id)}
               onPointerEnter={() => setHover(n.id)} onPointerLeave={() => setHover(null)}
               onFocus={() => setHover(n.id)} onBlur={() => setHover(null)}>
-              <circle r={r} fill={colorOf(n.category)} stroke="#12141c" strokeWidth={2} />
-              <text y={r + 14} textAnchor="middle" fontSize={11.5} fill="#e9e7e2" style={{ pointerEvents: "none" }}>{short(n.title)}</text>
+              <circle r={r} style={{ fill: colorOf(n.category), stroke: "var(--bg)" }} strokeWidth={2} />
+              <text y={r + 14} textAnchor="middle" fontSize={11.5} style={{ pointerEvents: "none", fill: "var(--text)" }}>{short(n.title)}</text>
             </g>
           );
         })}

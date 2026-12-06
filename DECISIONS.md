@@ -48,3 +48,10 @@ Why each choice was made, for judges and reviewers.
 | Cookie stores a keyed hash, not the password | A stolen cookie never reveals the password, and changing AUTH_SECRET signs everyone out. |
 | Every data route checks the gate on the server | Hiding the screen is not security. Without the cookie, the API itself answers 401. |
 | Delay of 0.8 s after a wrong password | Makes guessing passwords slow, with no extra infrastructure. |
+| Logo: an "M" drawn as a small graph | The product is notes and the connections between them. The mark shows both, with one highlighted node for the idea you were looking for. It reuses the colors of the app, so brand and interface match. |
+| Ask is the home screen | The main promise is answering from your notes. A large search-style box with example questions gets a new visitor to value in one click, instead of landing on a form. |
+| Sidebar on desktop, bottom tab bar on phones | The four views are peers, so they stay one tap away. A persistent Add note button means capturing a thought never needs navigation. |
+| Light and dark themes via CSS variables | Judges and users view on different screens and in different rooms. One set of design tokens drives both, and the saved choice is applied before the page paints, so it never flashes. |
+| Export to Markdown | Users own their data. A plain file works in any editor and removes lock-in worries. |
+| Ask about this note, clickable sources, recent questions | Each removes a step: from a note to a question, from a citation to its source, from a past question to a rerun. |
+| Keyboard shortcuts / and n | Fast capture and search are the habits that make a second brain stick. |

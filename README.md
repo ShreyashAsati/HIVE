@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.svg" width="72" alt="MindVault logo"></p>
+
 # MindVault
 
 A second brain that answers from your own notes. Save notes and PDFs, ask questions in plain language, see how your ideas connect, and get a brief of what you learned recently.
@@ -10,6 +12,8 @@ Built with Next.js, Supabase (Postgres + pgvector), and an AI model that runs on
 - **Ask your vault.** An agent searches by meaning, opens notes, finds related ones and lists by date, then answers with numbered citations. A "How it found this" panel shows each step it took.
 - **Graph.** Notes become a map. Solid lines link notes that share a person, project or idea. Dashed lines link notes with similar meaning. A slider tunes how strict the "similar" cutoff is.
 - **Brief.** A summary of the last 7, 14 or 30 days: what you picked up, what is still open, and how new notes connect to old ones.
+
+- **Built for daily use.** Light and dark themes, keyboard shortcuts (`/` to ask, `n` to add a note), recent questions, copy-answer, filters and search in the vault, and one-click export of every note to a Markdown file.
 
 ## How it works
 
